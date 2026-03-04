@@ -35,4 +35,5 @@ Janus provides many interesting features:
 - Achieve perfect multi-region, multi-cloud provider replication, backup and disaster recoveries with more than correct RPO and RTO 🌍
 - Provide disk encryption for db 
 - Get audited to apply to GRPD, SOC2 type 2, ISO 27001, NIS 2, HDS, SecNumCloud 3.2
+- Allow developers to create a new app with public credentials to use **Janus** through OIDC
 - Get funded by users generosity donations ❤️
