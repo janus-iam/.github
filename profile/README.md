@@ -17,7 +17,6 @@ Janus provides many interesting features:
 
 ## Architecture 🏗️
 
-- Our [monorepo](https://github.com/janus-iam/monorepo) is the main codebase which includes :
 - Our [monorepo](https://github.com/janus-iam/monorepo) is the main codebase, which includes:
     - The landing page
     - A user account management application (frontend + backend with tRPC)
