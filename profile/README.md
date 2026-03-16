@@ -34,9 +34,12 @@ Janus provides many interesting features:
 - Enforce user security with MFA 🔒
 - Achieve robust multi-region, multi-cloud replication, backup, and disaster recovery with appropriate RPO and RTO targets 🌍
 - Provide disk encryption for databases 🔑
-- Get audited for GDPR, SOC 2 Type II, ISO 27001, NIS 2, HDS, and SecNumCloud 3.2 🛡️
 - Allow developers to create new apps with public credentials to use **Janus** through OIDC.
 - Get funded through user generosity and donations ❤️
 - Offer a portal for users to see where their identity is being used and which app uses which data.
+- Send emails when new connections are created
+- Apply GeoIp to detect abnormal new connection
 - Offer a subscription package and make it purchasable through works council benefits.
 - Package the subscription with out-of-the-box applications to replace GAFAM tools (for example, a Drive alternative, Google Photos).
+- Get audited for GDPR, SOC 2 Type II, ISO 27001, NIS 2, HDS, and SecNumCloud 3.2 🛡️
+- Offer address, identity and student status verification 🪪
