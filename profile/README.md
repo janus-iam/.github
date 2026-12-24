@@ -8,30 +8,53 @@ In ancient Roman religion and myth, **Janus** ( `Iānus` in Latin) is the god of
 
 ## Key features 🔐
 
-Janus provides many interesting features:
-- User-centric account management experience with stats and metrics for security posture and prevention.
-- Multi-factor authentication (MFA): TOTP, email verification, recovery paths, and extensible factors.
-- SSO integrations: support for external identity providers.
-- Role-based access control (RBAC): fine-grained permissions for applications.
-- High-availability strategy with multi-cloud and multi-region objectives.
+- **Account portal**: manage your profile, credentials, active sessions and sign-in events from [Domus](https://domus.getjanus.eu).
+- **Multi-factor authentication (MFA)**: authenticator apps (TOTP), security keys, passkeys and recovery codes.
+- **Single sign-on (SSO)**: OpenID Connect clients with PKCE and user consent. Apps must request the real email address, phone number or postal address explicitly.
+- **Security signature**: a personal visual, stable for your account, that [helps you spot phishing pages](https://getjanus.eu/blog/security-signature-and-passkeys).
+- **Open governance**: [realms, disabled Keycloak features and data location](https://getjanus.eu/governance) are documented publicly.
 
 ## Architecture 🏗️
 
-- Our [monorepo](https://github.com/janus-iam/monorepo) is the main codebase, which includes:
-    - The landing page
-    - A user account management application (frontend + backend with tRPC)
-    - Integration with Keycloak Admin API for identity and permissions management
+Janus is built on [Keycloak](https://www.keycloak.org), deployed on Kubernetes with PostgreSQL (backup and replication) and monitored with [OpenTelemetry](https://opentelemetry.io).
 
-- External components:
-    - Keycloak deployment on Kubernetes with PostgreSQL(backup and replication), monitoring with [OpenTelemetry](https://opentelemetry.io)
-    - [Keycloak Infrastructure-as-code module](https://github.com/janus-iam/keycloak-conf-as-code)
-    - An [AgentSkill](https://github.com/janus-iam/janus-iam-skill) used across all of our repositories
+```mermaid
+flowchart LR
+  App[Your app] -->|OIDC| KC[Keycloak]
+  Domus -->|OIDC + Admin API| KC
+  KaC[KaC / OpenTofu] -->|realms, clients| KC
+  Theme[Janus theme] --> Image[Container image] --> KC
+  KC -->|Kete| NATS[NATS JetStream]
+  NATS -->|archive| CH[ClickHouse]
+  NATS -->|alerts| Worker[Domus workers]
+  CH -->|user events| Domus
+```
+
+The event pipeline is described in the [events documentation](https://getjanus.eu/docs/events).
+
+## Repositories 📦
+
+| Repository | Description | Stack |
+| --- | --- | --- |
+| [domus](https://github.com/janus-iam/domus) | Account portal and event workers. Also hosts the shared `@janus-iam/ui` and `@janus-iam/config` packages. | Go, Inertia, React |
+| [docs](https://github.com/janus-iam/docs) | [getjanus.eu](https://getjanus.eu): landing page, documentation, governance and blog. | Next.js, Fumadocs |
+| [container](https://github.com/janus-iam/container) | The Keycloak image we run, with the Kete event listener, the Janus theme and a reduced feature set. | Keycloak |
+| [keycloak-theme](https://github.com/janus-iam/keycloak-theme) | Janus theme for the login, account, admin, email and welcome pages. | FreeMarker, CSS |
+| [kac](https://github.com/janus-iam/kac) | Keycloak as Code: realms, a read-only viewer account and OIDC clients. | OpenTofu |
+| [identicons](https://github.com/janus-iam/identicons) | Deterministic SVG identicons, as a Rust library, a WebAssembly package and an HTTP API. | Rust |
+| [janus-iam-skill](https://github.com/janus-iam/janus-iam-skill) | Agent skill that answers questions about Janus. | Markdown |
+| [media-kit](https://github.com/janus-iam/media-kit) | Logo, mascots and the prompts used to create them. | Images |
+
+Archived: [keycloak-totp-admin-api](https://github.com/janus-iam/keycloak-totp-admin-api), a Keycloak extension exposing TOTP management in the Admin REST API. Our image no longer includes it.
 
 ## What we hope to achieve 🚀
 
 - Use your FranceConnect account as a gateway for other apps.
 - Become a recognized identity provider like GitHub, Google, and Facebook on the web.
 - Enforce user security with MFA 🔒
+- Support external identity providers for sign-in.
+- Offer role-based access control (RBAC) with fine-grained permissions for applications.
+- Mask your real email with a [separate address for each connection](https://getjanus.eu/docs/mail-proxy).
 - Achieve robust multi-region, multi-cloud replication, backup, and disaster recovery with appropriate RPO and RTO targets 🌍
 - Provide disk encryption for databases 🔑
 - Allow developers to create new apps with public credentials to use **Janus** through OIDC.
